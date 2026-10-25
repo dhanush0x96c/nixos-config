@@ -8,8 +8,6 @@ _:
 
     consoleLogLevel = 0;
     initrd = {
-      verbose = false;
-      systemd.enable = true;
       kernelModules = [ "i915" ];
     };
 
