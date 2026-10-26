@@ -38,12 +38,4 @@
       };
     };
   };
-
-  globals.project_commands.golang = [
-    {
-      files = [ "go.mod" ];
-      run = "go run .";
-      test = "go test ./...";
-    }
-  ];
 }

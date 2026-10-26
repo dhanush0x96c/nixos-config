@@ -8,6 +8,7 @@
     ./conform.nix
     ./flash.nix
     ./gitsigns.nix
+    ./just.nix
     ./languages
     ./leetcode.nix
     ./lint.nix

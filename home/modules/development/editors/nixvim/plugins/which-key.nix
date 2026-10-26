@@ -27,6 +27,14 @@ _:
           group = "hunks";
         }
         {
+          __unkeyed-1 = "<leader>j";
+          group = "just";
+          icon = {
+            icon = "󰑮 ";
+            color = "red";
+          };
+        }
+        {
           __unkeyed-1 = "<leader>l";
           group = "leetcode";
           icon = {

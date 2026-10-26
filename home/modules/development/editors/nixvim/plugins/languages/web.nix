@@ -32,18 +32,4 @@
       css = [ "stylelint" ];
     };
   };
-
-  globals.project_commands.web = [
-    {
-      files = [
-        "bun.lock"
-        "package.json"
-      ];
-      run = "bun run dev";
-    }
-    {
-      files = [ "package.json" ];
-      run = "npm run dev";
-    }
-  ];
 }

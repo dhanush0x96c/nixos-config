@@ -33,12 +33,4 @@
       "rustfmt"
     ];
   };
-
-  globals.project_commands.rust = [
-    {
-      files = [ "Cargo.toml" ];
-      run = "cargo run -q";
-      test = "cargo test -q";
-    }
-  ];
 }
