@@ -18,6 +18,7 @@
     ./noice.nix
     ./obsidian.nix
     ./persistence.nix
+    ./refactoring.nix
     ./schemastore.nix
     ./snacks
     ./todo-comments.nix

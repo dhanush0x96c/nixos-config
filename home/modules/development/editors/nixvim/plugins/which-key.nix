@@ -55,6 +55,14 @@ _:
           group = "quit/session";
         }
         {
+          __unkeyed-1 = "<leader>r";
+          group = "refactor";
+          icon = {
+            icon = "󰏪 ";
+            color = "orange";
+          };
+        }
+        {
           __unkeyed-1 = "<leader>s";
           group = "search";
         }
