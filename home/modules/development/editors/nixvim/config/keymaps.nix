@@ -117,6 +117,14 @@ _:
       options.desc = "Move Up";
     }
 
+    # Paste without overwriting clipboard
+    {
+      mode = "v";
+      key = "p";
+      action = "\"_dP";
+      options.desc = "Paste Without Yanking Selection";
+    }
+
     # Better indenting
     {
       mode = "v";
