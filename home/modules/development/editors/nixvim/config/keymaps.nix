@@ -83,38 +83,56 @@ _:
     {
       mode = "n";
       key = "<A-j>";
-      action = "<cmd>m .+1<cr>==";
-      options.desc = "Move Down";
+      action = "<cmd>execute 'move .+' . v:count1<cr>==";
+      options = {
+        desc = "Move Down";
+        silent = true;
+      };
     }
     {
       mode = "n";
       key = "<A-k>";
-      action = "<cmd>m .-2<cr>==";
-      options.desc = "Move Up";
+      action = "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==";
+      options = {
+        desc = "Move Up";
+        silent = true;
+      };
     }
     {
       mode = "i";
       key = "<A-j>";
       action = "<esc><cmd>m .+1<cr>==gi";
-      options.desc = "Move Down";
+      options = {
+        desc = "Move Down";
+        silent = true;
+      };
     }
     {
       mode = "i";
       key = "<A-k>";
       action = "<esc><cmd>m .-2<cr>==gi";
-      options.desc = "Move Up";
+      options = {
+        desc = "Move Up";
+        silent = true;
+      };
     }
     {
       mode = "v";
       key = "<A-j>";
-      action = "<cmd>m '>+1<cr>gv=gv";
-      options.desc = "Move Down";
+      action = ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv";
+      options = {
+        desc = "Move Down";
+        silent = true;
+      };
     }
     {
       mode = "v";
       key = "<A-k>";
-      action = "<cmd>m '<-2<cr>gv=gv";
-      options.desc = "Move Up";
+      action = ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv";
+      options = {
+        desc = "Move Up";
+        silent = true;
+      };
     }
 
     # Paste without overwriting clipboard
