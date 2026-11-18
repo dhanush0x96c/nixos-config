@@ -10,7 +10,7 @@
     ./gitsigns.nix
     ./just.nix
     ./languages
-    ./leetcode.nix
+    ./leetcode
     ./lint.nix
     ./lsp
     ./lualine.nix

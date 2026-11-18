@@ -8,14 +8,14 @@ _:
       lang = "rust";
       injector = {
         golang = {
-          before = builtins.readFile ./leetcode/golang.go;
+          before = builtins.readFile ./before.go;
           after = "func main() {}";
         };
         python3 = {
-          before = builtins.readFile ./leetcode/python3.py;
+          before = builtins.readFile ./before.py;
         };
         rust = {
-          before = builtins.readFile ./leetcode/rust.rs;
+          before = builtins.readFile ./before.rs;
           after = "fn main() {}";
         };
       };
