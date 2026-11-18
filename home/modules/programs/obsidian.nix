@@ -32,16 +32,16 @@ let
 
   obsidian-tokyo-night-theme = pkgs.stdenv.mkDerivation (finalAttrs: {
     pname = "obsidian-tokyo-night-theme";
-    version = "1.1.7";
+    version = "1.1.8";
 
     srcs = [
       (pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/tcmmichaelb139/obsidian-tokyonight/main/manifest.json";
-        hash = "sha256-Ydsb2wbV3fkjq8MeyKw3cLQgx+QRPdGBX+vxmCnUkG4=";
+        url = "https://github.com/tcmmichaelb139/obsidian-tokyonight/releases/download/${finalAttrs.version}/manifest.json";
+        hash = "sha256-cxwt6/GKEEYNg1oZNe0iRtoICSDl6a2Zt0e/yNzqYrM=";
       })
       (pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/tcmmichaelb139/obsidian-tokyonight/main/theme.css";
-        hash = "sha256-Ypm6/WyW9QHxUIKH2pr7dJ7QyBhSttPfHSo4IrFY2tA=";
+        url = "https://github.com/tcmmichaelb139/obsidian-tokyonight/releases/download/${finalAttrs.version}/theme.css";
+        hash = "sha256-iu/rhn3p+xA4KNZmlKqj/+IdiK9GOdKuzNu11mjK6Sc=";
       })
     ];
 
