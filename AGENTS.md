@@ -113,6 +113,7 @@ Repositories cloned for documentation and option discovery must be listed here t
 | Repository                   | Stable Path                       | Purpose                                     |
 | ---------------------------- | --------------------------------- | ------------------------------------------- |
 | `Alexays/Waybar`             | `~/.cache/docs/Waybar`            | Waybar documentation and source repository  |
+| `openai/codex`               | `~/.cache/docs/codex`             | Codex CLI configuration and source          |
 | `LazyVim/LazyVim`            | `~/.cache/docs/LazyVim`           | LazyVim extra plugins and defaults          |
 | `dandavison/delta`           | `~/.cache/docs/delta`             | Delta documentation and source repository   |
 | `danth/stylix`               | `~/.cache/docs/stylix`            | Stylix theme options and module definitions |

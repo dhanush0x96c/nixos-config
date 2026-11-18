@@ -3,6 +3,11 @@
 {
   programs.codex = {
     enable = true;
+    mutableSettings = true;
+    settings = {
+      check_for_update_on_startup = false;
+      tui.notifications = true;
+    };
     skills = import ./skills;
   };
 
