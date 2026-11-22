@@ -5,7 +5,8 @@
 (defsrc
   esc
   caps
-  a s d f h j k l ;
+  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  a s d f g h j k l ;
   spc
   lctl lmet rctl rmet
   lsft rsft
@@ -25,6 +26,8 @@
   s (tap-hold $tap-time $hold-time s lalt)
   d (tap-hold $tap-time $hold-time d lsft)
   f (tap-hold $tap-time $hold-time f lctl)
+  g (tap-hold $tap-time $hold-time g (layer-while-held fn))
+  h (tap-hold $tap-time $hold-time h (layer-while-held fn))
   j (tap-hold $tap-time $hold-time j rctl)
   k (tap-hold $tap-time $hold-time k rsft)
   l (tap-hold $tap-time $hold-time l ralt)
@@ -38,7 +41,8 @@
 (deflayer base
   XX
   @escctrl
-  @a @s @d @f _ @j @k @l @;
+  _    _    _    _    _    _    _    _    _    _    _    _
+  @a @s @d @f @g @h @j @k @l @;
   @spc-nav
   XX   XX   XX   XX
   @caps-lock @caps-lock
@@ -48,7 +52,19 @@
 (deflayer nav
   _
   _
-  _ _ _ _ left down up rght _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _ _ _ _ _ left down up rght _
+  _
+  _    _    _    _
+  _    _
+  _    _    _  _
+)
+
+(deflayer fn
+  _
+  _
+  mute vold volu prev pp   next brdn brup _    _    _    _
+  _ _ _ _ _ _ _ _ _ _
   _
   _    _    _    _
   _    _

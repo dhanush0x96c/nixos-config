@@ -121,6 +121,7 @@ Repositories cloned for documentation and option discovery must be listed here t
 | `gitlab-org/cli`             | `~/.cache/docs/glab`              | GitLab CLI documentation and source repo    |
 | `folke/snacks.nvim`          | `~/.cache/docs/snacks.nvim`       | Snacks.nvim plugin documentation and source |
 | `golangci/golangci-lint`     | `~/.cache/docs/golangci-lint`     | Golangci-lint documentation and linters     |
+| `jtroo/kanata`               | `~/.cache/docs/kanata`            | Kanata documentation and source repository  |
 | `kawre/leetcode.nvim`        | `~/.cache/docs/leetcode.nvim`     | Leetcode Neovim plugin documentation        |
 | `martinvonz/jj`              | `~/.cache/docs/jj`                | Jujutsu documentation and source repository |
 | `mgechev/revive`             | `~/.cache/docs/revive`            | Revive Go linter documentation and rules    |
