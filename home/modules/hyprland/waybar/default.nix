@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   pkgs,
   ...
 }:
@@ -11,7 +10,7 @@ in
 {
   stylix.targets.waybar.enable = false;
   programs.waybar = {
-    package = inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package = pkgs.waybar;
     enable = true;
   };
   xdg = {

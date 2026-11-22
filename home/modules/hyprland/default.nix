@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -17,7 +17,7 @@
     kitty
     mako
     playerctl
-    inputs.waybar.packages.${pkgs.stdenv.hostPlatform.system}.default
+    waybar
     wireplumber
     wofi
     yazi

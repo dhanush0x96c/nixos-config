@@ -12,8 +12,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    waybar.url = "github:Alexays/Waybar/c15ec02ede4343592a59eb5c2ff4443c9c045f7c";
-
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
