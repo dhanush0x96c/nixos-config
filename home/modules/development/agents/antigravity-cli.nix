@@ -7,7 +7,7 @@
 
     settings = {
       colorScheme = "tokyo night";
-      model = "Claude Sonnet 4.6 (Thinking)";
+      model = "Gemini 4 Hydrogen (Medium)";
       notifications = true;
       verbosity = "high";
     };
