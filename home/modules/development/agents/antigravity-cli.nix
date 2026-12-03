@@ -14,6 +14,11 @@
 
     permissions = {
       allow = [
+        # Nix store & profile binaries (required for tools in PATH inside the terminal sandbox)
+        "read_file(/nix/store)"
+        "read_file(/run/current-system/sw/bin)"
+        "read_file(/etc/profiles/per-user/${config.home.username}/bin)"
+
         # Cached documentation
         "read_file(${config.home.homeDirectory}/.cache/docs)"
 
