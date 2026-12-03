@@ -133,6 +133,7 @@ Repositories cloned for documentation and option discovery must be listed here t
 | `rycee/nur-expressions`      | `~/.cache/docs/nur-expressions`   | NUR Firefox addons and repository source    |
 | `sxyazi/yazi`                | `~/.cache/docs/yazi`              | Yazi documentation and source repository    |
 | `yazi-rs/yazi-rs.github.io`  | `~/.cache/docs/yazi-rs.github.io` | Yazi documentation website repository       |
+| `zellij-org/zellij`          | `~/.cache/docs/zellij`            | Zellij terminal multiplexer docs and source |
 
 ---
 
