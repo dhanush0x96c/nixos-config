@@ -3,7 +3,7 @@
 {
   imports = [
     ./zsh
-    ./oh-my-posh
+    ./starship
     ./bash.nix
     ./nushell
   ];

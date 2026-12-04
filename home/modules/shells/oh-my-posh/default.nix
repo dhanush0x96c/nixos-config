@@ -7,9 +7,9 @@ in
 {
   programs.oh-my-posh = {
     enable = true;
-    enableZshIntegration = true;
-    enableBashIntegration = true;
-    enableNushellIntegration = true;
+    enableZshIntegration = false;
+    enableBashIntegration = false;
+    enableNushellIntegration = false;
     settings = {
       version = 4;
       final_space = true;
