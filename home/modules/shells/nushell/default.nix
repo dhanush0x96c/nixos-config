@@ -2,8 +2,9 @@
 
 {
   imports = [
-    ./settings.nix
     ./aliases.nix
+    ./keybindings.nix
+    ./settings.nix
   ];
 
   programs.nushell.enable = true;
