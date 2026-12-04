@@ -3,8 +3,11 @@
 {
   imports = [
     ./directory.nix
+    ./git.nix
+    ./jujutsu.nix
     ./os.nix
     ./shell.nix
+    ./vcs.nix
   ];
 
   programs.starship = {
@@ -18,7 +21,9 @@
         "$os"
         "$shell"
         "$directory"
-        "$all"
+        "$vcs"
+        "$line_break"
+        "$character"
       ];
     };
   };
