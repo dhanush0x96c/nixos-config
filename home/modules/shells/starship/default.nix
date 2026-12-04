@@ -20,6 +20,8 @@
     enableNushellIntegration = true;
 
     settings = {
+      add_newline = false;
+
       format = lib.concatStrings [
         "$os"
         "$shell"
