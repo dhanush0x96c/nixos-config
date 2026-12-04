@@ -1,9 +1,6 @@
 { c }:
 
 let
-  cmds = {
-    commit_id = ''"jj" "log" "-r" "@" "--no-graph" "-T" "commit_id.shortest()"'';
-  };
   sep = "<#${c.base03}> • </>";
 in
 {
@@ -16,7 +13,6 @@ in
     sep
     "{{ end }}"
     "<#${c.base0E}>{{ .ChangeID }}</>"
-    "<#${c.base04}>(<#${c.base0D}>{{ cmd ${cmds.commit_id} }}</><#${c.base04}>)</>"
     "{{ if .Working.Changed }}"
     sep
     "<#${c.base0A}>{{ .Working.String }}</>"
