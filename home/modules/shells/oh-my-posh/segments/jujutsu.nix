@@ -1,25 +1,20 @@
 { c }:
 
-let
-  sep = "<#${c.base03}> • </>";
-in
 {
   type = "jujutsu";
   style = "plain";
   template = builtins.concatStringsSep "" [
     " "
+    "<#${c.base0E}>{{ .ChangeID }}</>"
     "{{ if .ClosestBookmarks }}"
-    "<#${c.base0B}> {{ .ClosestBookmarks }}{{ if .AheadCount }}⇡{{ .AheadCount }}{{ end }}</>"
-    sep
+    "<#${c.base04}>:</>"
+    "<#${c.base0B}>{{ .ClosestBookmarks }}{{ if .AheadCount }}⇡{{ .AheadCount }}{{ end }}</>"
     "{{ end }}"
-    "<#${c.base0E}>{{ .ChangeID }}</>"
     "{{ if .Working.Changed }}"
-    sep
-    "<#${c.base0A}>{{ .Working.String }}</>"
+    " <#${c.base04}>[</><#${c.base0A}>{{ .Working.String }}</><#${c.base04}>]</>"
     "{{ end }}"
     "{{ if .Desc }}"
-    sep
-    "<#${c.base0D}>󰈚 </><#${c.base05}>{{ truncE 35 .Desc }}</>"
+    " <#${c.base04}>\"</><#${c.base05}>{{ truncE 35 .Desc }}</><#${c.base04}>\"</>"
     "{{ end }}"
   ];
   options = {
