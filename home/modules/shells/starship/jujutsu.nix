@@ -2,21 +2,20 @@
 
 let
   c = config.lib.stylix.colors;
-  sep = "[ • ](#${c.base03})";
 in
 {
   programs.starship.settings = {
     # TODO: Show closest bookmark + ahead count (jj_bookmark only checks @ | @-)
     jj_bookmark = {
-      symbol = " ";
       style = "#${c.base0B}";
-      format = "[$symbol$bookmark(@$remote)$diverged( \\(+$overflow_count others\\))]($style)${sep}";
+      # TODO: Revisit bookmark/remote format once better familiar with jj bookmarks and remotes
+      format = "[:](#${c.base04})[$bookmark(@$remote)$diverged(+$overflow_count)]($style)";
     };
 
     jj_change = {
       prefix_style = "#${c.base0E}";
       change_offset_style = "#${c.base0E} bold";
-      format = "[](#${c.base0E})[$change_prefix]($prefix_style)([/$change_offset]($change_offset_style))[\\(](#${c.base04})[$commit_prefix](#${c.base0D})[\\)](#${c.base04})";
+      format = "[$change_prefix]($prefix_style)([/$change_offset]($change_offset_style))";
     };
 
     jj_status = {
@@ -29,7 +28,7 @@ in
       deleted = "-$count";
       modified = "~$count";
       renamed = ">$count";
-      format = "(${sep}[($conflicted )($immutable )($added )($deleted )($modified )($renamed )($copied)]($style))";
+      format = "( [\\[](#${c.base04})[$conflicted$immutable$added$deleted$modified$renamed$copied]($style)[\\]](#${c.base04}))";
     };
 
     # TODO: Show truncated @ description (skipped to avoid an extra jj invocation per prompt)

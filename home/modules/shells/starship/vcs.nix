@@ -12,6 +12,6 @@ in
       "git"
     ];
     git_modules = "${remoteIcon}$git_branch$git_commit$git_state$git_status";
-    jj_modules = "${remoteIcon}$jj_bookmark$jj_change$jj_status";
+    jj_modules = "${remoteIcon}$jj_change$jj_bookmark$jj_status";
   };
 }
