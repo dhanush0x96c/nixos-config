@@ -8,14 +8,6 @@ _:
 
     initContent = ''
       zle_highlight+=(paste:none)
-
-      clear-screen() {
-        zle .clear-screen
-        if (( $+functions[omp_repaint_prompt] )); then
-          omp_repaint_prompt
-        fi
-      }
-      zle -N clear-screen
     '';
 
     history = {
