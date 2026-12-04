@@ -2,11 +2,14 @@
 
 {
   imports = [
+    ./character.nix
+    ./cmd_duration.nix
     ./directory.nix
     ./git.nix
     ./jujutsu.nix
     ./os.nix
     ./shell.nix
+    ./status.nix
     ./vcs.nix
   ];
 
@@ -22,9 +25,14 @@
         "$shell"
         "$directory"
         "$vcs"
+        "$fill"
+        "$cmd_duration"
+        "$status"
         "$line_break"
         "$character"
       ];
+
+      fill.symbol = " ";
     };
   };
 }
