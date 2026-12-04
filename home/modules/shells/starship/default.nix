@@ -10,6 +10,7 @@
     ./os.nix
     ./shell.nix
     ./status.nix
+    ./transient.nix
     ./vcs.nix
   ];
 
