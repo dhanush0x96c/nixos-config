@@ -18,11 +18,7 @@
           status_notify_level = false;
           default_settings = {
             rust-analyzer = {
-              check = {
-                extraEnv = {
-                  RUSTC_BOOTSTRAP = "1";
-                };
-              };
+              checkOnSave = false;
             };
           };
         };
