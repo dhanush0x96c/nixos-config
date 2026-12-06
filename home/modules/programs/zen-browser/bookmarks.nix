@@ -87,6 +87,21 @@ _:
         url = "https://github.com/";
       }
       {
+        keyword = "pr";
+        name = "My PRs";
+        url = "https://github.com/search?q=is%3Apr+author%3A%40me&type=pullrequests";
+      }
+      {
+        keyword = "pro";
+        name = "My open PRs";
+        url = "https://github.com/search?q=is%3Apr+author%3A%40me+is%3Aopen&type=pullrequests";
+      }
+      {
+        keyword = "prm";
+        name = "My merged PRs";
+        url = "https://github.com/search?q=is%3Apr+author%3A%40me+is%3Amerged&type=pullrequests";
+      }
+      {
         keyword = "notion";
         name = "Notion";
         url = "https://app.notion.com/";
