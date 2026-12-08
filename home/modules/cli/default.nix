@@ -20,6 +20,7 @@
     dust
     ffmpeg
     fx
+    glow
     just
     tldr
     unzip
