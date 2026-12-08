@@ -13,6 +13,7 @@ in
       navigate = true;
       dark = true;
       hyperlinks = true;
+      side-by-side = true;
       features = "tokyonight-moon";
 
       hyperlinks-file-link-format = "vscode://file/{path}:{line}";
