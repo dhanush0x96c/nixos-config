@@ -1,5 +1,18 @@
-{ config, ... }:
+{ config, lib, ... }:
 
+let
+  emailAliases = {
+    ${config.my.user.githubEmail} = "dhanush0x96c@github";
+    ${config.my.user.gitlabEmail} = "dhanush0x96c@gitlab";
+  };
+
+  emailAliasChecks = lib.concatStringsSep ", " (
+    (lib.mapAttrsToList (
+      email: alias: ''if(stringify(signature.email()) == "${email}", "${alias}")''
+    ) emailAliases)
+    ++ [ "signature.email().local()" ]
+  );
+in
 {
   programs.jujutsu = {
     enable = true;
@@ -23,7 +36,7 @@
         diff-formatter = ":git";
       };
       template-aliases = {
-        "format_short_signature(signature)" = "signature.email().local()";
+        "format_short_signature(signature)" = ''label("author", coalesce(${emailAliasChecks}))'';
         "format_timestamp(timestamp)" = "timestamp.ago()";
         "commit_timestamp(commit)" = "commit.author().timestamp()";
       };
