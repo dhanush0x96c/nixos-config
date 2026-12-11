@@ -9,13 +9,13 @@ in
     jj_bookmark = {
       style = "#${c.base0B}";
       # TODO: Revisit bookmark/remote format once better familiar with jj bookmarks and remotes
-      format = "[:](#${c.base04})[$bookmark(@$remote)$diverged(+$overflow_count)]($style)";
+      format = "[$bookmark(@$remote)$diverged(+$overflow_count)]($style) ";
     };
 
     jj_change = {
       prefix_style = "#${c.base0E}";
       change_offset_style = "#${c.base0E} bold";
-      format = "[$change_prefix]($prefix_style)([/$change_offset]($change_offset_style))";
+      format = "[$change_prefix]($prefix_style)([/$change_offset]($change_offset_style))";
     };
 
     jj_status = {
