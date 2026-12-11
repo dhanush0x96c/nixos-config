@@ -3,8 +3,8 @@ _:
 {
   plugins = {
     lsp.servers = {
-      pyright.enable = true;
       ruff.enable = true;
+      ty.enable = true;
     };
 
     conform-nvim.settings.formatters_by_ft = {
