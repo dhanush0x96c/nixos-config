@@ -5,16 +5,15 @@
   style = "plain";
   template = builtins.concatStringsSep "" [
     " "
-    "<#${c.base0E}>{{ .ChangeID }}</>"
     "{{ if .ClosestBookmarks }}"
-    "<#${c.base04}>:</>"
     "<#${c.base0B}>{{ .ClosestBookmarks }}{{ if .AheadCount }}⇡{{ .AheadCount }}{{ end }}</>"
+    "{{ end }}"
+    "<#${c.base0E}> {{ .ChangeID }}</>"
+    "{{ if .Desc }}"
+    " <#${c.base04}>‹<i>{{ truncE 35 .Desc }}</i>›</>"
     "{{ end }}"
     "{{ if .Working.Changed }}"
     " <#${c.base04}>[</><#${c.base0A}>{{ .Working.String }}</><#${c.base04}>]</>"
-    "{{ end }}"
-    "{{ if .Desc }}"
-    " <#${c.base04}>\"</><#${c.base05}>{{ truncE 35 .Desc }}</><#${c.base04}>\"</>"
     "{{ end }}"
   ];
   options = {
