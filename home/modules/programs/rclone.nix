@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   programs.rclone = {
@@ -26,6 +31,14 @@
       };
     };
   };
+
+  home.file.".ignore" =
+    lib.mkIf (lib.hasPrefix "${config.home.homeDirectory}/" config.my.paths.gdrive)
+      {
+        text = ''
+          /${lib.removePrefix "${config.home.homeDirectory}/" config.my.paths.gdrive}/
+        '';
+      };
 
   systemd.user.services.rclone-sync-gdrive = {
     Unit = {
