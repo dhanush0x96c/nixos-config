@@ -5,6 +5,7 @@ _:
     autocd = true;
     autosuggestion.enable = true;
     defaultKeymap = "emacs";
+    enableCompletion = true;
 
     initContent = ''
       zle_highlight+=(paste:none)
