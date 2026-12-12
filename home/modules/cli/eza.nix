@@ -8,10 +8,10 @@ _:
     git = true;
     icons = "auto";
     extraOptions = [
+      "--hyperlink"
       "--header"
       "--group"
       "--group-directories-first"
-      "--hyperlink=auto"
     ];
   };
 }
