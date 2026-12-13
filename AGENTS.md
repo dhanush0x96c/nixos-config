@@ -99,10 +99,10 @@ This repository manages the system and user configurations for the host **`tesse
 This workflow applies when discovering configuration options or reading documentation—**specifically for NixOS system options, Home Manager user options, and Nixvim plugin options, but is NOT limited to these** and applies universally to **every application, CLI utility, daemon, GUI tool, and service** across the entire system and user configurations:
 
 1. **Always Clone First**: When looking for options or documentation for an application, framework, or module that hasn't been cloned yet (e.g. NixOS/nixpkgs, Home Manager, Nixvim, or any standalone application repo), always attempt to clone the upstream documentation or source repository first to a stable location (e.g. `~/.cache/docs/<repo-name>`) and search inside it locally using `rg` and `fd`.
-2. **Web Search Fallback**: Only if documentation or options are not available as a cloneable repository should you fall back to web search.
-3. **Never Run `nix eval`**: Never run local evaluation commands such as `nix eval` to figure out configuration options.
-4. **Prioritize Speed without Guessing**: Prioritize speed, but never guess option names, types, syntax, or default values—always verify against documentation or source definitions.
-5. **Track Cloned Repositories**: Every cloned repository must be recorded in [Cloned Documentation Repositories](#-cloned-documentation-repositories) below to prevent duplicate clones.
+1. **Web Search Fallback**: Only if documentation or options are not available as a cloneable repository should you fall back to web search.
+1. **Never Run `nix eval`**: Never run local evaluation commands such as `nix eval` to figure out configuration options.
+1. **Prioritize Speed without Guessing**: Prioritize speed, but never guess option names, types, syntax, or default values—always verify against documentation or source definitions.
+1. **Track Cloned Repositories**: Every cloned repository must be recorded in [Cloned Documentation Repositories](#-cloned-documentation-repositories) below to prevent duplicate clones.
 
 ---
 
@@ -145,26 +145,26 @@ Repositories cloned for documentation and option discovery must be listed here t
    - Store system-level services or environment settings in separate files/folders under [modules/](modules/) and import them in [hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix).
    - Store user-level program or service configurations in dedicated files/folders under [home/modules/](home/modules/) and import them in their respective category's `default.nix` (which is imported in [home/dhanush/default.nix](home/dhanush/default.nix)).
 
-2. **System vs. User Scope**:
+1. **System vs. User Scope**:
    - **System Scope ([hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix) / [modules/](modules/))**: System daemons, hardware, bootloader, kernel modules, display manager, user accounts, and system security rules.
    - **User Scope ([home/dhanush/](home/dhanush/) / [home/modules/](home/modules/))**: User environment, shell aliases, dotfiles, desktop tools, editors, and CLI utilities.
 
-3. **Package Additions**:
+1. **Package Additions**:
    - Add general user CLI tools, browsers, dev tools, and editors to the appropriate category's `default.nix` file (e.g. general dev packages to [home/modules/development/default.nix](home/modules/development/default.nix), general CLI tools to [home/modules/cli/default.nix](home/modules/cli/default.nix)).
    - Use `inputs.<input_name>` syntax when referencing flake inputs (e.g., `inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default`).
 
-4. **Preserve System Rules**:
+1. **Preserve System Rules**:
    - Keep existing `stateVersion` settings (`26.05`) intact (both in [hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix) and [home/dhanush/home.nix](home/dhanush/home.nix)).
    - Maintain security/sudo rules in [hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix) or system security module [modules/security.nix](modules/security.nix).
 
-5. **Version Control**:
+1. **Version Control**:
    - Use version-control commands only when the user explicitly asks for version-control work.
    - This is a `jj` repo, so use `jj` commands instead of `git` when requested.
 
-6. **Nixos Rebuild Operations**:
+1. **Nixos Rebuild Operations**:
    - **Never use `nixos-rebuild`**: Do not run the `nixos-rebuild` command (including `nixos-rebuild switch` or `nixos-rebuild build`) under any circumstances. Testing, building, and applying the system configuration is the user's responsibility.
 
-7. **Discovering Configuration Options & Reading Documentation**:
+1. **Discovering Configuration Options & Reading Documentation**:
    - **Scope (NixOS, Home Manager, Nixvim & Beyond)**: Specifically applies when looking up configuration options for **NixOS**, **Home Manager**, and **Nixvim**, but is **not limited to these**—it governs every application, daemon, CLI utility, window manager component, editor plugin, or service configured across the repository.
    - **Always Clone First**: When looking for options or documentation for an uncloned component, agents must always attempt to clone the upstream documentation or source repository first to a stable location (e.g. `~/.cache/docs/<repo-name>`) and search inside it locally using `rg` and `fd`.
    - **Web Search Fallback**: If the docs are not available as a repository, use web search.
@@ -172,7 +172,7 @@ Repositories cloned for documentation and option discovery must be listed here t
    - **Never Run `nix eval`**: Never run local commands like `nix eval` to discover options.
    - **Prioritize Speed without Guessing**: Move quickly, but never guess options or configuration syntax.
 
-8. **Modern CLI Tool Usage (Prefer Installed Modern Replacements)**:
+1. **Modern CLI Tool Usage (Prefer Installed Modern Replacements)**:
    - When executing commands, discovering files, analyzing content, or inspecting code, agents **must always prioritize modern CLI tools** installed in the environment over legacy GNU/Unix utilities.
    - Specifically, use the following installed tools:
      - **`ripgrep` (`rg`)** in place of `grep`, `egrep`, or `fgrep` (for fast recursive search and regex pattern matching).
@@ -183,7 +183,7 @@ Repositories cloned for documentation and option discovery must be listed here t
      - **`delta`** in place of raw `diff` (for syntax-highlighted diff viewing).
      - **`tldr`** alongside `man` (for quick command syntax cheat sheets and practical examples).
 
-9. **Nixvim Plugin Configuration**:
+1. **Nixvim Plugin Configuration**:
    - Nixvim configuration is modularized under [home/modules/development/editors/nixvim/](home/modules/development/editors/nixvim/).
    - Place individual plugin modules in dedicated files under [home/modules/development/editors/nixvim/plugins/<plugin-name>.nix](home/modules/development/editors/nixvim/plugins/) (or subdirectories like `languages/`, `lsp/`, `mini/`, `snacks/`, `treesitter/` when domain-specific).
    - Standard plugin format:
