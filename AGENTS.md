@@ -113,16 +113,6 @@ This repository manages the system and user configurations for the host **`tesse
 1. **Nixos Rebuild Operations**:
    - **Never use `nixos-rebuild`**: Do not run the `nixos-rebuild` command (including `nixos-rebuild switch` or `nixos-rebuild build`) under any circumstances. Testing, building, and applying the system configuration is the user's responsibility.
 
-1. **Discovering Configuration Options & Reading Documentation**:
-   - **Scope (NixOS, Home Manager, Nixvim & Beyond)**: Specifically applies when looking up configuration options for **NixOS**, **Home Manager**, and **Nixvim**, but is **not limited to these**—it governs every application, daemon, CLI utility, window manager component, editor plugin, or service configured across the repository.
-   - **Check `~/.cache/docs` First**: When looking for options or documentation for an application, framework, or module (e.g. NixOS/nixpkgs, Home Manager, Nixvim, or any standalone application repo), check `~/.cache/docs/<repo-name>` first:
-     - **If it does not exist**: Shallow clone the upstream documentation or source repository (`git clone --depth 1 <repo-url> ~/.cache/docs/<repo-name>`).
-     - **If it already exists**: Fetch and update it to the latest commit (e.g., `git -C ~/.cache/docs/<repo-name> fetch --depth 1 origin && git -C ~/.cache/docs/<repo-name> reset --hard FETCH_HEAD`).
-     - Search inside the local clone using `rg` and `fd`.
-   - **Web Search Fallback**: If the docs are not available as a repository, use web search.
-   - **Never Run `nix eval`**: Never run local commands like `nix eval` to discover options.
-   - **Prioritize Speed without Guessing**: Move quickly, but never guess options or configuration syntax.
-
 1. **Modern CLI Tool Usage (Prefer Installed Modern Replacements)**:
    - When executing commands, discovering files, analyzing content, or inspecting code, agents **must always prioritize modern CLI tools** installed in the environment over legacy GNU/Unix utilities.
    - Specifically, use the following installed tools:
