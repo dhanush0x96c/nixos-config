@@ -134,26 +134,5 @@ This repository manages the system and user configurations for the host **`tesse
      - **`delta`** in place of raw `diff` (for syntax-highlighted diff viewing).
      - **`tldr`** alongside `man` (for quick command syntax cheat sheets and practical examples).
 
-1. **Nixvim Plugin Configuration**:
-   - Nixvim configuration is modularized under [home/modules/development/editors/nixvim/](home/modules/development/editors/nixvim/).
-   - Place individual plugin modules in dedicated files under [home/modules/development/editors/nixvim/plugins/<plugin-name>.nix](home/modules/development/editors/nixvim/plugins/) (or subdirectories like `languages/`, `lsp/`, `mini/`, `snacks/`, `treesitter/` when domain-specific).
-   - Standard plugin format:
-
-     ```nix
-     _:
-
-     {
-       plugins.<plugin-name> = {
-         enable = true;
-         # settings = { ... };
-       };
-
-       # Optional keymaps
-       # keymaps = [ ... ];
-     }
-     ```
-
-   - Always import newly created plugin files in [home/modules/development/editors/nixvim/plugins/default.nix](home/modules/development/editors/nixvim/plugins/default.nix), maintaining alphabetical order.
-
 1. **Formatting Code**:
    - Formatter tools must always be executed on-demand via `nix run` (e.g., `nix run nixpkgs#nixfmt-rfc-style -- <file>`, `nix run nixpkgs#prettier -- --write <file>`, `nix run nixpkgs#stylua -- <file>`).
