@@ -59,5 +59,13 @@
     };
   };
 
-  home.file.".gemini/antigravity-cli/settings.json".force = true;
+  home.file = {
+    ".gemini/antigravity-cli/settings.json".force = true;
+    ".gemini/config/rules/general.md".text = ''
+      ---
+      trigger: always_on
+      ---
+      ${builtins.readFile ./AGENTS.md}
+    '';
+  };
 }
