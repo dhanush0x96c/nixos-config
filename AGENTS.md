@@ -91,7 +91,6 @@ This repository manages the system and user configurations for the host **`tesse
 
 ### Formatting Code
 
-- Every changed file must be formatted using the appropriate formatter for its file type (not just Nix files, including Markdown files like `AGENTS.md`).
 - Formatter tools must always be executed on-demand via `nix run` (e.g., `nix run nixpkgs#nixfmt-rfc-style -- <file>`, `nix run nixpkgs#prettier -- --write <file>`, `nix run nixpkgs#stylua -- <file>`).
 
 ### Discovering Configuration Options & Reading Documentation
@@ -203,11 +202,3 @@ Repositories cloned for documentation and option discovery must be listed here t
      ```
 
    - Always import newly created plugin files in [home/modules/development/editors/nixvim/plugins/default.nix](home/modules/development/editors/nixvim/plugins/default.nix), maintaining alphabetical order.
-
----
-
-## 🧪 Verification Protocol
-
-Before declaring any change complete:
-
-1. Format modified files using the appropriate formatter (e.g., via `nix run`).
