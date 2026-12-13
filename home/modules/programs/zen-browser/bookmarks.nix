@@ -9,6 +9,7 @@ _:
         url = "https://chatgpt.com/";
       }
       {
+        keyword = "chat";
         name = "Gemini";
         url = "https://gemini.google.com/";
       }
@@ -21,11 +22,12 @@ _:
         url = "https://www.perplexity.ai/";
       }
       {
+        keyword = "gd";
         name = "Google Drive";
         url = "https://drive.google.com/";
       }
       {
-        keyword = "gmail";
+        keyword = "gm";
         name = "Gmail";
         url = "https://mail.google.com/mail/u/0/#all";
       }
@@ -74,6 +76,7 @@ _:
         url = "https://catppuccin.com/";
       }
       {
+        keyword = "gt";
         name = "Google Translate";
         url = "https://translate.google.com/";
       }
@@ -83,6 +86,7 @@ _:
         url = "https://play.google.com/books";
       }
       {
+        keyword = "gh";
         name = "GitHub";
         url = "https://github.com/";
       }
@@ -107,6 +111,7 @@ _:
         url = "https://app.notion.com/";
       }
       {
+        keyword = "yt";
         name = "YouTube";
         url = "https://www.youtube.com/";
       }
