@@ -98,14 +98,6 @@ This repository manages the system and user configurations for the host **`tesse
    - **System Scope ([hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix) / [modules/](modules/))**: System daemons, hardware, bootloader, kernel modules, display manager, user accounts, and system security rules.
    - **User Scope ([home/dhanush/](home/dhanush/) / [home/modules/](home/modules/))**: User environment, shell aliases, dotfiles, desktop tools, editors, and CLI utilities.
 
-1. **Package Additions**:
-   - Add general user CLI tools, browsers, dev tools, and editors to the appropriate category's `default.nix` file (e.g. general dev packages to [home/modules/development/default.nix](home/modules/development/default.nix), general CLI tools to [home/modules/cli/default.nix](home/modules/cli/default.nix)).
-   - Use `inputs.<input_name>` syntax when referencing flake inputs (e.g., `inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default`).
-
-1. **Preserve System Rules**:
-   - Keep existing `stateVersion` settings (`26.05`) intact (both in [hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix) and [home/dhanush/home.nix](home/dhanush/home.nix)).
-   - Maintain security/sudo rules in [hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix) or system security module [modules/security.nix](modules/security.nix).
-
 1. **Version Control**:
    - Use version-control commands only when the user explicitly asks for version-control work.
    - This is a `jj` repo, so use `jj` commands instead of `git` when requested.
