@@ -87,56 +87,6 @@ This repository manages the system and user configurations for the host **`tesse
 
 ---
 
-## 🛠️ Essential Commands & Workflows
-
-### Formatting Code
-
-- Formatter tools must always be executed on-demand via `nix run` (e.g., `nix run nixpkgs#nixfmt-rfc-style -- <file>`, `nix run nixpkgs#prettier -- --write <file>`, `nix run nixpkgs#stylua -- <file>`).
-
-### Discovering Configuration Options & Reading Documentation
-
-This workflow applies when discovering configuration options or reading documentation—**specifically for NixOS system options, Home Manager user options, and Nixvim plugin options, but is NOT limited to these** and applies universally to **every application, CLI utility, daemon, GUI tool, and service** across the entire system and user configurations:
-
-1. **Always Clone First**: When looking for options or documentation for an application, framework, or module that hasn't been cloned yet (e.g. NixOS/nixpkgs, Home Manager, Nixvim, or any standalone application repo), always attempt to clone the upstream documentation or source repository first to a stable location (e.g. `~/.cache/docs/<repo-name>`) and search inside it locally using `rg` and `fd`.
-1. **Web Search Fallback**: Only if documentation or options are not available as a cloneable repository should you fall back to web search.
-1. **Never Run `nix eval`**: Never run local evaluation commands such as `nix eval` to figure out configuration options.
-1. **Prioritize Speed without Guessing**: Prioritize speed, but never guess option names, types, syntax, or default values—always verify against documentation or source definitions.
-1. **Track Cloned Repositories**: Every cloned repository must be recorded in [Cloned Documentation Repositories](#-cloned-documentation-repositories) below to prevent duplicate clones.
-
----
-
-## 📚 Cloned Documentation Repositories
-
-Repositories cloned for documentation and option discovery must be listed here to avoid duplicate clones across agent sessions:
-
-| Repository                   | Stable Path                       | Purpose                                     |
-| ---------------------------- | --------------------------------- | ------------------------------------------- |
-| `Alexays/Waybar`             | `~/.cache/docs/Waybar`            | Waybar documentation and source repository  |
-| `okuuva/auto-save.nvim`      | `~/.cache/docs/auto-save.nvim`    | auto-save.nvim documentation and source     |
-| `openai/codex`               | `~/.cache/docs/codex`             | Codex CLI configuration and source          |
-| `LazyVim/LazyVim`            | `~/.cache/docs/LazyVim`           | LazyVim extra plugins and defaults          |
-| `dandavison/delta`           | `~/.cache/docs/delta`             | Delta documentation and source repository   |
-| `danth/stylix`               | `~/.cache/docs/stylix`            | Stylix theme options and module definitions |
-| `exec64/imv`                 | `~/.cache/docs/imv`               | imv documentation and source repository     |
-| `gitlab-org/cli`             | `~/.cache/docs/glab`              | GitLab CLI documentation and source repo    |
-| `folke/snacks.nvim`          | `~/.cache/docs/snacks.nvim`       | Snacks.nvim plugin documentation and source |
-| `golangci/golangci-lint`     | `~/.cache/docs/golangci-lint`     | Golangci-lint documentation and linters     |
-| `jtroo/kanata`               | `~/.cache/docs/kanata`            | Kanata documentation and source repository  |
-| `kawre/leetcode.nvim`        | `~/.cache/docs/leetcode.nvim`     | Leetcode Neovim plugin documentation        |
-| `martinvonz/jj`              | `~/.cache/docs/jj`                | Jujutsu documentation and source repository |
-| `mgechev/revive`             | `~/.cache/docs/revive`            | Revive Go linter documentation and rules    |
-| `mpv-player/mpv`             | `~/.cache/docs/mpv`               | mpv documentation and source repository     |
-| `nix-community/home-manager` | `~/.cache/docs/home-manager`      | Home Manager options and module definitions |
-| `nix-community/nixvim`       | `~/.cache/docs/nixvim`            | Nixvim options and module definitions       |
-| `NixOS/nixpkgs`              | `~/.cache/docs/nixpkgs`           | NixOS options, packages, and modules repo   |
-| `ogulcancelik/herdr`         | `~/.cache/docs/herdr`             | Herdr terminal multiplexer documentation    |
-| `rycee/nur-expressions`      | `~/.cache/docs/nur-expressions`   | NUR Firefox addons and repository source    |
-| `sxyazi/yazi`                | `~/.cache/docs/yazi`              | Yazi documentation and source repository    |
-| `yazi-rs/yazi-rs.github.io`  | `~/.cache/docs/yazi-rs.github.io` | Yazi documentation website repository       |
-| `zellij-org/zellij`          | `~/.cache/docs/zellij`            | Zellij terminal multiplexer docs and source |
-
----
-
 ## 📐 Guidelines for AI Agents
 
 1. **Modularity First**:
@@ -165,9 +115,11 @@ Repositories cloned for documentation and option discovery must be listed here t
 
 1. **Discovering Configuration Options & Reading Documentation**:
    - **Scope (NixOS, Home Manager, Nixvim & Beyond)**: Specifically applies when looking up configuration options for **NixOS**, **Home Manager**, and **Nixvim**, but is **not limited to these**—it governs every application, daemon, CLI utility, window manager component, editor plugin, or service configured across the repository.
-   - **Always Clone First**: When looking for options or documentation for an uncloned component, agents must always attempt to clone the upstream documentation or source repository first to a stable location (e.g. `~/.cache/docs/<repo-name>`) and search inside it locally using `rg` and `fd`.
+   - **Check `~/.cache/docs` First**: When looking for options or documentation for an application, framework, or module (e.g. NixOS/nixpkgs, Home Manager, Nixvim, or any standalone application repo), check `~/.cache/docs/<repo-name>` first:
+     - **If it does not exist**: Shallow clone the upstream documentation or source repository (`git clone --depth 1 <repo-url> ~/.cache/docs/<repo-name>`).
+     - **If it already exists**: Fetch and update it to the latest commit (e.g., `git -C ~/.cache/docs/<repo-name> fetch --depth 1 origin && git -C ~/.cache/docs/<repo-name> reset --hard FETCH_HEAD`).
+     - Search inside the local clone using `rg` and `fd`.
    - **Web Search Fallback**: If the docs are not available as a repository, use web search.
-   - **Avoid Duplicate Clones**: Check existing entries first and document any newly cloned repository in [Cloned Documentation Repositories](#-cloned-documentation-repositories).
    - **Never Run `nix eval`**: Never run local commands like `nix eval` to discover options.
    - **Prioritize Speed without Guessing**: Move quickly, but never guess options or configuration syntax.
 
@@ -202,3 +154,6 @@ Repositories cloned for documentation and option discovery must be listed here t
      ```
 
    - Always import newly created plugin files in [home/modules/development/editors/nixvim/plugins/default.nix](home/modules/development/editors/nixvim/plugins/default.nix), maintaining alphabetical order.
+
+1. **Formatting Code**:
+   - Formatter tools must always be executed on-demand via `nix run` (e.g., `nix run nixpkgs#nixfmt-rfc-style -- <file>`, `nix run nixpkgs#prettier -- --write <file>`, `nix run nixpkgs#stylua -- <file>`).
