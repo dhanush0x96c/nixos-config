@@ -19,7 +19,7 @@ This repository manages the system and user configurations for the host **`tesse
 
 ## 📂 Repository Architecture
 
-```
+```text
 .
 ├── flake.nix                  # Flake entry point, input channels, and nixosConfigurations
 ├── flake.lock                 # Locked versions of flake inputs
