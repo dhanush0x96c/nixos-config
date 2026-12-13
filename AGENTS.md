@@ -77,12 +77,10 @@ This repository manages the system and user configurations for the host **`tesse
    - **System Scope ([hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix) / [modules/](modules/))**: System daemons, hardware, bootloader, kernel modules, display manager, user accounts, and system security rules.
    - **User Scope ([home/dhanush/](home/dhanush/) / [home/modules/](home/modules/))**: User environment, shell aliases, dotfiles, desktop tools, editors, and CLI utilities.
 
-1. **Version Control**:
-   - Use version-control commands only when the user explicitly asks for version-control work.
-   - This is a `jj` repo, so use `jj` commands instead of `git` when requested.
-
-1. **Nixos Rebuild Operations**:
-   - **Never use `nixos-rebuild`**: Do not run the `nixos-rebuild` command (including `nixos-rebuild switch` or `nixos-rebuild build`) under any circumstances. Testing, building, and applying the system configuration is the user's responsibility.
+1. **Restricted Operations (Require Explicit Request)**:
+   - **Never** run the following operations unless the user **very explicitly** asks for them:
+     - **VCS commands**
+     - **Nix build, rebuild, switch, and evaluation commands** (`nix build`, `nixos-rebuild`, `nixos-rebuild switch`, `nixos-rebuild build`, `nix eval`) — testing, building, and applying the system configuration is the user's responsibility.
 
 1. **Modern CLI Tool Usage (Prefer Installed Modern Replacements)**:
    - When executing commands, discovering files, analyzing content, or inspecting code, agents **must always prioritize modern CLI tools** installed in the environment over legacy GNU/Unix utilities.
