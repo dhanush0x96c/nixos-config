@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   programs.carapace = {
@@ -6,6 +11,22 @@
     enableNushellIntegration = true;
     enableZshIntegration = true;
   };
+
+  # Wrap jujutsu to strip its bundled shell completions so they do not take
+  # precedence over carapace (e.g., Nushell's vendor/autoload `extern`s).
+  programs.jujutsu.package = lib.mkIf config.programs.jujutsu.enable (
+    pkgs.symlinkJoin {
+      name = "jujutsu-${pkgs.jujutsu.version}-no-completions";
+      paths = [ pkgs.jujutsu ];
+      postBuild = ''
+        rm -rf \
+          $out/share/bash-completion \
+          $out/share/fish \
+          $out/share/nushell \
+          $out/share/zsh
+      '';
+    }
+  );
 
   xdg.configFile."carapace/bridge/zsh/.zshrc".text = ''
     fpath=(${pkgs.nix}/share/zsh/site-functions $fpath)
