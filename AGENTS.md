@@ -25,21 +25,14 @@ This repository manages the system and user configurations for the host **`tesse
 ├── flake.lock                 # Locked versions of flake inputs
 ├── AGENTS.md                  # Agent instructions and guidelines
 ├── README.md                  # Repository documentation
-├── assets/                    # System assets & media
-│   └── wallpapers/            # Desktop wallpapers (gargantua.jpg, totem.jpg)
+├── assets/                    # System assets & media (wallpapers)
 ├── hosts/                     # Host-specific configurations
 │   └── tesseract/             # Configurations specific to the host 'tesseract'
-│       ├── default.nix        # Aggregate imports for the host config
 │       ├── configuration.nix  # System-level configuration (imports system modules)
 │       └── hardware-configuration.nix # Auto-generated hardware scan results
 ├── modules/                   # Modular system-level NixOS configurations
-│   ├── kanata/                # Kanata daemon and key mapping configs (default.nix, kanata-config.kbd)
-│   ├── themes/                # Theme and font configuration modules via Stylix
-│   │   ├── default.nix
-│   │   ├── cursor.nix
-│   │   ├── fonts.nix
-│   │   ├── icons.nix
-│   │   └── kde-icons.nix
+│   ├── kanata/                # Kanata daemon and key mapping configs (kanata-config.kbd)
+│   ├── themes/                # Theme and font configuration modules via Stylix (cursor, fonts, icons, kde-icons)
 │   ├── bluetooth.nix          # Bluetooth system service enabling
 │   ├── boot.nix               # System boot loader & kernel parameters
 │   ├── compatibility.nix      # System compatibility configuration
@@ -57,30 +50,16 @@ This repository manages the system and user configurations for the host **`tesse
 │   └── users.nix              # Primary user account setup (dhanush)
 └── home/                      # User-level Home Manager configurations
     ├── dhanush/
-    │   ├── default.nix        # Primary user Home Manager entry point (imports modules)
     │   └── home.nix           # Core home manager settings (username, homeDirectory, stateVersion)
     └── modules/               # Modular user program, terminal, and shell configurations
-        ├── cli/               # CLI utility configs (bat, carapace, direnv, eza, fd, fzf, gpg, jq, pass, ripgrep, zoxide)
-        │   └── default.nix    # Imports CLI configs and defines general packages (duf, dust, ffmpeg, fx, just, tldr, unzip)
+        ├── cli/               # CLI utility configs (bat, carapace, direnv, eza, fd, fzf, gpg, jq, pass, ripgrep, zoxide) and general packages
         ├── compatibility.nix  # Compatibility layers for applications
-        ├── development/       # Development setups, compilers, and IDEs
-        │   ├── agents/        # AI developer agents (antigravity-cli, claude-code, codex, copilot, opencode)
-        │   ├── editors/       # Editor setups (nixvim, vscode, zed)
-        │   ├── languages/     # Programming language toolchains (c, golang, python)
-        │   └── default.nix    # Imports dev tools (agents, editors, languages)
-        ├── hyprland/          # User Hyprland configuration, widgets, lock, and idle
-        │   ├── hypr/          # Hyprland custom script configuration (hyprland.lua)
-        │   ├── waybar/        # Waybar bar configurations, style.css, and rebuild-status.sh
-        │   ├── wofi/          # Wofi search launcher css & config
-        │   ├── hypridle.nix   # Idle management configuration
-        │   ├── hyprlock.nix   # Lock screen setup
-        │   └── mako.nix       # Notification daemon configuration
+        ├── development/       # Development setups, compilers, and IDEs (agents, editors, languages)
+        ├── hyprland/          # User Hyprland configuration, widgets, lock, and idle (hypr, waybar, wofi, hypridle, hyprlock, mako)
         ├── programs/          # Application configs (firefox, keepassxc, mpv, rclone, zen-browser)
         ├── scripts/           # User scripts and utility commands (duration)
         ├── shells/            # Shell configurations (bash, zsh with plugins/aliases, oh-my-posh prompt)
-        ├── system/            # System tools (bluetooth helper, btop, clipboard, applets, podman, rebuild helper, yazi)
-        │   ├── bluetooth/     # Bluetooth helper and connect script (bluetooth-connect-last.sh)
-        │   └── rebuild/       # NixOS rebuild status script/helper (rebuild.sh)
+        ├── system/            # System tools (bluetooth, btop, clipboard, applets, podman, rebuild, yazi)
         ├── terminal/          # Terminal emulators (kitty, tmux)
         └── vcs/               # Version control systems (git, jujutsu, jjui, lazygit, gh, glab, delta, set-vcs)
 ```
@@ -92,7 +71,7 @@ This repository manages the system and user configurations for the host **`tesse
 1. **Modularity First**:
    - Do not bloat configuration or entrypoint files with inline configurations.
    - Store system-level services or environment settings in separate files/folders under [modules/](modules/) and import them in [hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix).
-   - Store user-level program or service configurations in dedicated files/folders under [home/modules/](home/modules/) and import them in their respective category's `default.nix` (which is imported in [home/dhanush/default.nix](home/dhanush/default.nix)).
+   - Store user-level program or service configurations in dedicated files/folders under [home/modules/](home/modules/) and import them in their respective category module and [home/dhanush/](home/dhanush/).
 
 1. **System vs. User Scope**:
    - **System Scope ([hosts/tesseract/configuration.nix](hosts/tesseract/configuration.nix) / [modules/](modules/))**: System daemons, hardware, bootloader, kernel modules, display manager, user accounts, and system security rules.
