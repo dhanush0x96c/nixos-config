@@ -8,5 +8,6 @@ _:
     copy_command = "wl-copy";
     show_startup_tips = false;
     default_mode = "locked";
+    explicit_theme_hue = "dark";
   };
 }
