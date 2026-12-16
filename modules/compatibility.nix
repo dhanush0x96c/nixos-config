@@ -1,7 +1,4 @@
-_:
-
-{
-  # nixpkgs (nixos-unstable) bumped to 26.11 ahead of Stylix's release check.
-  # Disable the version mismatch warning while both track unstable.
+_: {
+  # Keep Stylix's version check disabled while its pin differs from nixpkgs.
   stylix.enableReleaseChecks = false;
 }

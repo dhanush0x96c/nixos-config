@@ -1,15 +1,11 @@
-_:
-
-{
-  # Adopt the new default to silence the migration warning:
-  # "The default value of `programs.nushell.loadSessionVariables` has changed from `false` to `true`."
+_: {
+  # Adopt the new default and silence the Home Manager migration warning.
   programs.nushell.loadSessionVariables = true;
 
-  # Home Manager bumped to 26.11 ahead of Stylix's release check.
-  # Disable the version mismatch warning while both track unstable.
+  # Keep Stylix's version check disabled while its pin differs from Home Manager.
   stylix.enableReleaseChecks = false;
 
-  # Stylix's OpenCode target sets `programs.opencode.tui`, which is ignored by
-  # OpenCode 2. Disable the target to suppress the deprecation warning.
+  # OpenCode 2 ignores the old TUI target; River is not used on this host.
   stylix.targets.opencode.enable = false;
+  stylix.targets.river.enable = false;
 }
