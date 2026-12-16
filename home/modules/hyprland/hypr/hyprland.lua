@@ -13,7 +13,7 @@ hl.monitor({
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal = "kitty"
+local terminal = "ghostty"
 local browser = "zen-beta"
 local fileManager = terminal .. " -e yazi"
 local menu = "wofi"

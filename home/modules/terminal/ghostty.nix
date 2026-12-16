@@ -14,6 +14,7 @@ _:
       font-size = 16;
       background-opacity = 0.8;
       shell-integration-features = "no-cursor";
+      command = "zellij";
     };
   };
 }
