@@ -3,7 +3,7 @@
 let
   c = config.lib.stylix.colors;
   # TODO: Detect upstream host icon (GitHub/GitLab/etc.) like OMP vcs_common
-  remoteIcon = "[ ](#${c.base0B})";
+  remoteIcon = "[ ](#${c.base0B})";
 in
 {
   programs.starship.settings.vcs = {
