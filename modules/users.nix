@@ -8,9 +8,9 @@
       "networkmanager"
       "wheel"
     ];
-    shell = pkgs.nushell;
+    shell = pkgs.zsh;
   };
 
-  programs.nushell.enable = true;
-  environment.shells = with pkgs; [ nushell ];
+  programs.zsh.enable = true;
+  environment.shells = with pkgs; [ zsh ];
 }
