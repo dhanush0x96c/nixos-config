@@ -2,16 +2,24 @@ _:
 
 {
   programs.zellij.layouts = {
+    compact-top = ''
+      layout {
+          default_tab_template {
+              pane size=1 borderless=true {
+                  plugin location="compact-bar"
+              }
+              children
+          }
+      }
+    '';
+
     dev = ''
       layout {
           default_tab_template {
               pane size=1 borderless=true {
-                  plugin location="tab-bar"
+                  plugin location="compact-bar"
               }
               children
-              pane size=1 borderless=true {
-                  plugin location="status-bar"
-              }
           }
           tab name="Agent" {
               pane command="bash" {

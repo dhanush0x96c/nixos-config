@@ -5,11 +5,24 @@ let
 in
 {
   programs.zellij.settings = {
-    pane_frames = false;
+    pane_frames = true;
+    ui.pane_frames = {
+      rounded_corners = true;
+      hide_session_name = true;
+      border_style = "single";
+      floating_border_rounded_corners = true;
+    };
+
+    default_layout = "compact-top";
     scroll_buffer_size = 50000;
     mouse_mode = true;
+    mouse_hover_effects = true;
+    mouse_hover_tips = true;
+    styled_underlines = true;
     copy_command = "wl-copy";
     show_startup_tips = false;
+    show_release_notes = false;
+    show_setup_screen = false;
     default_mode = "locked";
     explicit_theme_hue = "dark";
 
