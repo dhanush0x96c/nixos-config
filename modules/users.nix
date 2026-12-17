@@ -5,6 +5,7 @@
     isNormalUser = true;
     description = "Dhanush Shetty";
     extraGroups = [
+      "docker"
       "networkmanager"
       "wheel"
     ];
