@@ -22,6 +22,9 @@
         # Cached documentation
         "read_file(${config.home.homeDirectory}/.cache/docs)"
 
+        # Jujutsu configuration
+        "read_file(${config.xdg.configHome}/jj)"
+
         # Common read and search commands
         "command(cat)"
         "command(fd)"
