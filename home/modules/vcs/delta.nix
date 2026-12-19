@@ -14,6 +14,7 @@ in
       dark = true;
       hyperlinks = true;
       side-by-side = true;
+      tabs = 4;
       features = "tokyonight-moon";
 
       hyperlinks-file-link-format = "vscode://file/{path}:{line}";
