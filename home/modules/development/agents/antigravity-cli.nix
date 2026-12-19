@@ -7,7 +7,7 @@
 
     settings = {
       colorScheme = "tokyo night";
-      model = "Gemini 4 Hydrogen (Medium)";
+      model = "Gemini Helium (Medium)";
       notifications = true;
       verbosity = "high";
     };
