@@ -1,5 +1,10 @@
 _:
 
 {
-  programs.bat.enable = true;
+  programs.bat = {
+    enable = true;
+    config = {
+      tabs = "4";
+    };
+  };
 }
