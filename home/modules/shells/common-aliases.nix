@@ -16,7 +16,8 @@ pkgs: {
   glog = "git log --oneline --decorate --graph";
   gp = "git push";
   gpl = "git pull";
-  gs = "git status --short";
+  gs = "git show";
+  gst = "git status --short";
   gsw = "git switch";
   gswc = "git switch -c";
 
