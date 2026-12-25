@@ -13,9 +13,9 @@ hl.monitor({
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal = "ghostty"
+local terminal = "zellij terminal"
 local browser = "zen-beta"
-local fileManager = terminal .. " -e yazi"
+local fileManager = "kitty -e yazi"
 local menu = "wofi"
 
 -------------------

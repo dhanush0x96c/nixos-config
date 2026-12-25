@@ -23,12 +23,12 @@
     terminal = {
       name = lib.mkOption {
         type = lib.types.str;
-        default = "ghostty";
+        default = "zellij terminal";
         description = "Executable name of preferred terminal emulator.";
       };
       desktop = lib.mkOption {
         type = lib.types.str;
-        default = "com.mitchellh.ghostty.desktop";
+        default = "dev.zellij.Zellij.desktop";
         description = "Desktop file name of preferred terminal emulator.";
       };
     };
