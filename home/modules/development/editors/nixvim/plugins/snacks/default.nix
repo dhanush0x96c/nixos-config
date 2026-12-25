@@ -9,6 +9,7 @@
     ./dashboard.nix
     ./explorer.nix
     ./git.nix
+    ./image.nix
     ./indent.nix
     ./input.nix
     ./notifier.nix
