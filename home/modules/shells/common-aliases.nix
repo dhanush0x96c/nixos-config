@@ -19,4 +19,26 @@ pkgs: {
   gs = "git status --short";
   gsw = "git switch";
   gswc = "git switch -c";
+
+  # Jujutsu aliases
+  j = "jj";
+  ja = "jj abandon";
+  jb = "jj bookmark";
+  jc = "jj commit";
+  jd = "jj diff";
+  jdesc = "jj desc";
+  je = "jj edit";
+  jen = "jj edit @+";
+  jep = "jj edit @-";
+  jf = "jj git fetch";
+  jl = "jj log -r 'all()'";
+  jn = "jj new";
+  jp = "jj git push";
+  jr = "jj redo";
+  js = "jj show";
+  jsn = "jj show @+";
+  jsp = "jj show @-";
+  jsq = "jj squash";
+  jst = "jj status";
+  ju = "jj undo";
 }
