@@ -2,12 +2,8 @@
 
 {
   programs.zsh = {
-    shellAliases = {
-      cat = "${pkgs.bat}/bin/bat";
-      la = "ls -lAh";
+    shellAliases = (import ../common-aliases.nix pkgs) // {
       md = "mkdir -p";
-      mcd = ''f(){ mkdir -p -- "$1" && cd -- "$1"; }; f'';
-      tree = "ls --tree --git-ignore";
     };
 
     shellGlobalAliases = {
