@@ -24,6 +24,7 @@ pkgs: {
   j = "jj";
   ja = "jj abandon";
   jb = "jj bookmark";
+  jbsp = "jj bookmark set -r @-";
   jc = "jj commit";
   jd = "jj diff";
   jdesc = "jj desc";
