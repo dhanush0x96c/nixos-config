@@ -35,6 +35,9 @@ in
         pager = "delta";
         diff-formatter = ":git";
       };
+      git = {
+        private-commits = "description('wip:*') | description('private:*')";
+      };
       template-aliases = {
         "format_short_signature(signature)" = ''label("author", coalesce(${emailAliasChecks}))'';
         "format_timestamp(timestamp)" = "timestamp.ago()";
