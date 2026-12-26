@@ -37,7 +37,6 @@
         "command(nix run nixpkgs#go -- fmt)"
         "command(nix run nixpkgs#gofmt)"
         "command(nix run nixpkgs#nixfmt)"
-        "command(nix run nixpkgs#nixfmt-rfc-style)"
         "command(nix run nixpkgs#prettier)"
         "command(nix run nixpkgs#ruff)"
 

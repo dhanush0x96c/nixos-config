@@ -46,7 +46,7 @@ From the output:
 
 Chain formatting and committing in a single command with `&&` so the commit only runs if formatting succeeds:
 
-- **Format changed files**: Formatter tools must **always** be executed on-demand via `nix run` (never invoke formatter binaries directly or globally). Format all modified files before committing (e.g. `nix run nixpkgs#nixfmt-rfc-style -- <files>`, `nix run nixpkgs#ruff -- format <files>`, `nix run nixpkgs#gofmt -- -w <files>`, `nix run nixpkgs#prettier -- --write <files>`).
+- **Format changed files**: Formatter tools must **always** be executed on-demand via `nix run` (never invoke formatter binaries directly or globally). Format all modified files before committing (e.g. `nix run nixpkgs#nixfmt -- <files>`, `nix run nixpkgs#ruff -- format <files>`, `nix run nixpkgs#gofmt -- -w <files>`, `nix run nixpkgs#prettier -- --write <files>`).
 - **Commit**:
   - `jj`: `<formatter cmd(s)> && jj commit -m "<message>"`
   - `git`: `<formatter cmd(s)> && git commit -m "<message>"` (stage formatted files first if needed)

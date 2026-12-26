@@ -27,7 +27,7 @@ Use this skill when the user asks to update the NixOS flake inputs or refresh th
 6. Format every modified Nix file with the repository-required on-demand formatter:
 
    ```sh
-   nix run nixpkgs#nixfmt-rfc-style -- <modified-nix-file>...
+   nix run nixpkgs#nixfmt -- <modified-nix-file>...
    ```
 
 Leave the repository with both compatibility imports present, only currently required compatibility settings recorded in the compatibility modules, and no temporary files or edits left behind.

@@ -7,4 +7,4 @@
 
 ## Formatting Code
 
-- Formatter tools must always be executed on-demand via `nix run` (e.g., `nix run nixpkgs#nixfmt-rfc-style -- <file>`, `nix run nixpkgs#prettier -- --write <file>`, `nix run nixpkgs#stylua -- <file>`).
+- Formatter tools must always be executed on-demand via `nix run` (e.g., `nix run nixpkgs#nixfmt -- <file>`, `nix run nixpkgs#prettier -- --write <file>`, `nix run nixpkgs#stylua -- <file>`).
