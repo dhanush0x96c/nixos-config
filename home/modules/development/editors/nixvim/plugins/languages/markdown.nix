@@ -1,58 +1,26 @@
 { pkgs, ... }:
 
-let
-  markdownlintConfig = pkgs.writeText "markdownlint.json" (
-    builtins.toJSON {
-      MD013 = false;
-    }
-  );
-in
 {
   filetype.extension.mdx = "markdown.mdx";
 
   extraPackages = with pkgs; [
-    markdown-toc
-    markdownlint-cli2
-    prettier
+    rumdl
   ];
 
   plugins = {
-    lsp.servers.marksman.enable = true;
-
-    render-markdown.enable = true;
-
-    conform-nvim.settings = {
-      formatters = {
-        markdownlint-cli2 = {
-          prepend_args = [
-            "--config"
-            "${markdownlintConfig}"
-          ];
-        };
-      };
-      formatters_by_ft = {
-        markdown = [
-          "prettier"
-          "markdownlint-cli2"
-          "markdown-toc"
-        ];
-        "markdown.mdx" = [
-          "prettier"
-          "markdownlint-cli2"
-          "markdown-toc"
-        ];
+    lsp.servers = {
+      marksman.enable = true;
+      rumdl = {
+        enable = true;
+        settings.rumdl.disable = [ "MD013" ];
       };
     };
 
-    lint = {
-      lintersByFt = {
-        markdown = [ "markdownlint-cli2" ];
-      };
-      linters."markdownlint-cli2".args = [
-        "--config"
-        "${markdownlintConfig}"
-        "-"
-      ];
+    render-markdown.enable = true;
+
+    conform-nvim.settings.formatters_by_ft = {
+      markdown = [ "rumdl" ];
+      "markdown.mdx" = [ "rumdl" ];
     };
   };
 
