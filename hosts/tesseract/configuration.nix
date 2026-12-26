@@ -6,6 +6,7 @@
     ../../modules/boot.nix
     ../../modules/compatibility.nix
     ../../modules/docker.nix
+    ../../modules/documentation.nix
     ../../modules/fuse.nix
     ../../modules/gnome-keyring.nix
     ../../modules/hyprland.nix
