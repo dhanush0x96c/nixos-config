@@ -5,7 +5,8 @@
 (defsrc
   esc
   caps
-  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  y u i o
   a s d f g h j k l ;
   spc
   lctl lmet rctl rmet
@@ -35,24 +36,35 @@
 
   spc-nav (tap-hold $tap-time $hold-time spc (layer-while-held nav))
 
-  caps-lock (tap-dance $dance-time (_ caps))
+  caps-word (tap-dance $dance-time (_ (caps-word-toggle 2000)))
+
+  f1-mute (fork f1 (unshift mute) (lsft rsft))
+  f2-vold (fork f2 (unshift vold) (lsft rsft))
+  f3-volu (fork f3 (unshift volu) (lsft rsft))
+  f4-prev (fork f4 (unshift prev) (lsft rsft))
+  f5-pp   (fork f5 (unshift pp)   (lsft rsft))
+  f6-next (fork f6 (unshift next) (lsft rsft))
+  f7-brdn (fork f7 (unshift brdn) (lsft rsft))
+  f8-brup (fork f8 (unshift brup) (lsft rsft))
 )
 
 (deflayer base
-  XX
+  grv
   @escctrl
-  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _
+  _ _ _ _
   @a @s @d @f @g @h @j @k @l @;
   @spc-nav
   XX   XX   XX   XX
-  @caps-lock @caps-lock
+  @caps-word @caps-word
   XX   XX   XX XX
 )
 
 (deflayer nav
   _
   _
-  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _
+  home pgdn pgup end
   _ _ _ _ _ left down up rght _
   _
   _    _    _    _
@@ -63,7 +75,8 @@
 (deflayer fn
   _
   _
-  mute vold volu prev pp   next brdn brup _    _    _    _
+  @f1-mute @f2-vold @f3-volu @f4-prev @f5-pp @f6-next @f7-brdn @f8-brup f9   f10  f11  f12  del
+  _ _ _ _
   _ _ _ _ _ _ _ _ _ _
   _
   _    _    _    _
