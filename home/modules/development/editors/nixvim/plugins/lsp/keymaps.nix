@@ -26,8 +26,6 @@ _:
     };
 
     diagnostic = {
-      "[d" = "goto_prev";
-      "]d" = "goto_next";
       "<leader>cd" = "open_float";
     };
 
