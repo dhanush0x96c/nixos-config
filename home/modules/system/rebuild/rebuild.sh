@@ -14,13 +14,13 @@ for arg in "$@"; do
 	esac
 done
 
-if pgrep nixos-rebuild >/dev/null; then
+if pgrep -x nh >/dev/null; then
 	if [ "$FORCE" = true ]; then
 		echo "Killing existing rebuild process(es)..." | tee -a "$LOG_FILE"
-		sudo pkill -9 nixos-rebuild 2>/dev/null || true
+		pkill -9 -x nh 2>/dev/null || true
 		sleep 1
 	else
-		echo "=== Rebuild aborted: another nixos-rebuild process is already running at $(date) ===" | tee -a "$LOG_FILE"
+		echo "=== Rebuild aborted: another nh rebuild process is already running at $(date) ===" | tee -a "$LOG_FILE"
 		notify-send -u critical "NixOS Rebuild" "Rebuild already in progress!" -i software-update-urgent
 		exit 1
 	fi
@@ -30,7 +30,7 @@ notify-send -u normal "NixOS Rebuild" "Rebuild started..." -i system-software-up
 
 echo "=== Rebuild started at $(date) ===" | tee -a "$LOG_FILE"
 
-if sudo nixos-rebuild switch --flake @FLAKE_PATH@#@FLAKE_NAME@ 2>&1 | tee -a "$LOG_FILE"; then
+if nh os switch @FLAKE_PATH@ -H @FLAKE_NAME@ 2>&1 | tee -a "$LOG_FILE"; then
 	echo "=== Rebuild completed successfully at $(date) ===" | tee -a "$LOG_FILE"
 	notify-send -u normal "NixOS Rebuild" "Rebuild completed successfully!" -i software-update-available
 else

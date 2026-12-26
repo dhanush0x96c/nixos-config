@@ -13,6 +13,7 @@
     ../../modules/keyboard.nix
     ../../modules/locale.nix
     ../../modules/networking.nix
+    ../../modules/nh.nix
     ../../modules/nix.nix
     ../../modules/plymouth.nix
     ../../modules/podman.nix
